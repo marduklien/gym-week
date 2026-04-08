@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rina 健身助理</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@300;400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="./assets/icon.png">
+    <link rel="apple-touch-icon" href="./assets/icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon.png">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="coach-avatar-container">
+                <img src="./assets/rina.png" alt="Coach Rina" class="coach-avatar">
+                <div class="status-indicator"></div>
+            </div>
+            <div class="header-text">
+                <h1>Hi, 我是 Rina 🖤</h1>
+                <p>準備好燃脂增肌了嗎？為你量身打造的每週計畫！</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="section-title">
+                <h2>行事曆 (本週)</h2>
+                <span class="badge">19:00</span>
+            </div>
+            <div id="calendar-grid" class="calendar-grid">
+                <!-- Dynamically populated by app.js -->
+            </div>
+
+            <div class="section-title" style="margin-top: 2rem;">
+                <h2>每日飲食規劃</h2>
+            </div>
+            <div id="diet-plan" class="diet-grid">
+                <!-- Dynamically populated by app.js -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Workout Detail Modal -->
+    <div id="workout-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="close-modal" class="close-btn">&times;</button>
+
+            <div class="modal-header">
+                <h2 id="modal-day-title">星期一</h2>
+                <span id="modal-type-badge" class="badge">胸背訓練</span>
+            </div>
+
+            <!-- Timer & Set Widget -->
+            <div class="timer-widget">
+                <div class="timer-display" id="timer-display">00:00</div>
+                <div class="timer-controls">
+                    <button id="timer-start" class="btn primary">開始</button>
+                    <button id="timer-pause" class="btn outline">暫停</button>
+                    <button id="timer-reset" class="btn outline">重置</button>
+                </div>
+
+                <div class="sets-tracker">
+                    <span class="sets-label">完成組數</span>
+                    <div class="sets-controls">
+                        <button id="set-minus" class="set-btn">-</button>
+                        <span id="set-count" class="set-count">0</span>
+                        <button id="set-plus" class="set-btn">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- To-Do List -->
+            <div class="todo-section">
+                <h3>訓練項目</h3>
+                <ul id="todo-list" class="todo-list">
+                    <!-- Tasks injected here -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coach Rina Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
